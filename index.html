@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Grocery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Grocery</h1>
+    <form id="groceryForm">
+        <label>Amount</label>
+        <input type="number" placeholder="Enter Amount"><br>
+        <label>Number of Days</label>
+        <input type="number" placeholder="Enter No.of Days"><br>
+        <label>Number of members in family</label>
+        <input type="number" placeholder="Enter number of people in Family"><br>
+        <label>Country food style</label>
+        <input type="text" placeholder="Ex:Indian, Chinese, etc"><br>
+        <button type="submit">Submit</button>
+    </form>
+ <div id="output">
+</div>
+<script>
+document.getElementById("groceryForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let inputs = document.querySelectorAll("input");
+    let budget = inputs[0].value;
+    let days = inputs[1].value;
+    let members = inputs[2].value;
+    let style = inputs[3].value;   
+    const output = document.getElementById("output");
+    output.style.display = "block";
+    output.innerText = "Generating AI Grocery Plan...";
+    fetch("/generate", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            budget: budget,
+            days: days,
+            members: members,
+            style: style
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        output.innerText = data.response;
+    })
+    .catch(err => {
+        output.innerText = "Error generating plan. Please try again.";
+        console.error(err);
+    });
+});
+</script>
+</body>
+</html>
